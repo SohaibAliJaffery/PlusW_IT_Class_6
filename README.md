@@ -45,3 +45,20 @@ variables in `.env`.
 
 The app also provides `/healthz`, which returns a healthy response only when it
 can query MySQL.
+
+## Troubleshooting
+
+If the app container keeps restarting and its logs contain
+`'cryptography' package is required for sha256_password or caching_sha2_password
+auth methods`, pull the latest repository changes and rebuild the app image.
+The app's PyMySQL dependency includes its `rsa` extra for MySQL 8 authentication:
+
+```sh
+git pull
+sudo docker compose up --build -d
+sudo docker compose ps
+sudo docker compose logs --tail=100 app
+```
+
+The database volume can be kept; do not remove it to resolve this dependency
+error.
