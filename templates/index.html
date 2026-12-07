@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ profile.headline }} — {{ profile.name }}">
+    <title>{{ profile.name }} | Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">PERSONAL PROFILE</p>
+        <h1>{{ profile.name }}</h1>
+        <p class="headline">{{ profile.headline }}</p>
+        <div class="contact">
+          {% if profile.location %}<span>{{ profile.location }}</span>{% endif %}
+          {% if profile.email %}
+            <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+          {% endif %}
+          {% if profile.phone %}
+            <a href="tel:{{ profile.phone|replace(' ', '') }}">{{ profile.phone }}</a>
+          {% endif %}
+          {% for link in profile.links or [] %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </header>
+
+    <main>
+      {% if profile.about %}
+        <section>
+          <h2>About</h2>
+          <p class="about">{{ profile.about }}</p>
+        </section>
+      {% endif %}
+
+      {% if profile.experience %}
+        <section>
+          <h2>Experience</h2>
+          <div class="entries">
+            {% for item in profile.experience %}
+              <article class="entry">
+                <div class="entry-heading">
+                  <h3>{{ item.role }} <span class="muted">· {{ item.company }}</span></h3>
+                  <span>{{ item.period }}</span>
+                </div>
+                <p class="muted">{{ item.location }}</p>
+                {% if item.highlights %}
+                  <ul class="highlights">
+                    {% for highlight in item.highlights %}<li>{{ highlight }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if profile.projects %}
+        <section>
+          <h2>Projects</h2>
+          <div class="card-grid">
+            {% for item in profile.projects %}
+              <article class="card">
+                <h3>{{ item.name }}</h3>
+                <p class="project-meta">{{ item.technologies }} <span>· {{ item.period }}</span></p>
+                <ul class="highlights">
+                  {% for highlight in item.highlights %}<li>{{ highlight }}</li>{% endfor %}
+                </ul>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if profile.education %}
+        <section>
+          <h2>Education</h2>
+          <div class="entries">
+            {% for item in profile.education %}
+              <article class="entry">
+                <div class="entry-heading">
+                  <h3>{{ item.qualification }}</h3>
+                  <span>{{ item.period }}</span>
+                </div>
+                <p class="muted">{{ item.institution }}</p>
+                <ul class="highlights">
+                  {% for detail in item.details %}<li>{{ detail }}</li>{% endfor %}
+                </ul>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if profile.skills %}
+        <section>
+          <h2>Skills</h2>
+          <div class="skill-groups">
+            {% for group in profile.skills %}
+              <div>
+                <h3>{{ group.category }}</h3>
+                <ul class="skills">
+                  {% for skill in group.items %}<li>{{ skill }}</li>{% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if profile.certifications or profile.leadership %}
+        <section>
+          <h2>Certifications & Leadership</h2>
+          {% if profile.certifications %}
+            <ul class="highlights">
+              {% for certification in profile.certifications %}<li>{{ certification }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+          {% for item in profile.leadership or [] %}
+            <article class="entry">
+              <div class="entry-heading">
+                <h3>{{ item.role }}</h3>
+                <span>{{ item.period }}</span>
+              </div>
+              <p class="muted">{{ item.organization }}</p>
+              <p>{{ item.details }}</p>
+            </article>
+          {% endfor %}
+        </section>
+      {% endif %}
+    </main>
+
+    <footer>Built with Flask</footer>
+  </body>
+</html>
