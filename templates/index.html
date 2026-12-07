@@ -103,7 +103,7 @@
               <div>
                 <h3>{{ group.category }}</h3>
                 <ul class="skills">
-                  {% for skill in group.items %}<li>{{ skill }}</li>{% endfor %}
+                  {% for skill in group["items"] %}<li>{{ skill }}</li>{% endfor %}
                 </ul>
               </div>
             {% endfor %}
